@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillForge Studio — Visual IDE, Linter &amp; Cross-Agent Converter</title>
+  <meta name="description" content="Zero-build client-side IDE to author, lint, simulate triggers, and compile SKILL.md workflows for Google Antigravity, Claude Code, OpenAI Codex, and Cursor." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <div>
+          <h1 class="brand-title">SkillForge Studio</h1>
+          <p class="brand-sub">Visual IDE · 10-Point Linter · Cross-Agent Compiler</p>
+        </div>
+      </div>
+
+      <div class="template-picker">
+        <label for="template-select" class="eyebrow">Template</label>
+        <select id="template-select" class="select-input">
+          <option value="code-review" selected>Code Review Runbook</option>
+          <option value="incident-triage">Incident Triage</option>
+          <option value="frontend-polish">Frontend UI Polish</option>
+          <option value="db-migration-guard">Database Migration Guard</option>
+          <option value="api-integration">Custom API Integration</option>
+          <option value="blank">Blank Skill</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="telemetry-pills">
+        <span id="header-score-pill" class="score-pill score-high" title="Overall 0-100 Skill Health Score">100 / 100</span>
+        <span id="header-token-pill" class="mono-pill" title="Estimated context token cost (words × 1.33)">~0 tok</span>
+      </div>
+      <div class="header-buttons">
+        <button type="button" id="btn-download-skill" class="btn btn-secondary btn-sm">Download SKILL.md</button>
+        <button type="button" id="btn-download-sh" class="btn btn-primary btn-sm">Export .sh</button>
+        <button type="button" id="btn-download-ps1" class="btn btn-secondary btn-sm">Export .ps1</button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle light or dark blueprint theme">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- LEFT PANE: VISUAL + RAW EDITOR -->
+    <section class="pane pane-editor" aria-label="Skill Editor">
+      <div class="pane-head">
+        <div class="mode-tabs" role="tablist" aria-label="Editor mode">
+          <button type="button" id="mode-visual-btn" class="mode-tab is-active" role="tab" aria-selected="true">Visual Builder</button>
+          <button type="button" id="mode-raw-btn" class="mode-tab" role="tab" aria-selected="false">Raw SKILL.md</button>
+        </div>
+        <span id="sync-indicator" class="sync-badge">Two-way sync active</span>
+      </div>
+
+      <!-- Visual Form Mode -->
+      <div id="visual-editor" class="pane-body">
+        <div class="form-grid">
+          <div class="field">
+            <div class="field-label-row">
+              <label for="f-name" class="field-label">Skill Name (kebab-case)</label>
+              <code id="slug-preview" class="field-hint">.agents/skills/code-review-runbook/SKILL.md</code>
+            </div>
+            <input type="text" id="f-name" class="text-input mono-input" placeholder="e.g. code-review-runbook" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="f-title" class="field-label">Display Heading (H1)</label>
+              <span class="field-hint">Human-readable runbook title</span>
+            </div>
+            <input type="text" id="f-title" class="text-input" placeholder="e.g. Code Review Runbook" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="f-description" class="field-label">Trigger Description (Third-Person YAML Frontmatter)</label>
+            <span id="desc-quality-hint" class="field-hint">0 chars</span>
+          </div>
+          <textarea id="f-description" class="textarea-input" rows="3" placeholder="Performs ... Use when ... Do not use when ..."></textarea>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Target Agents (Included in Multi-Agent Install Script)</span>
+          <div class="checkbox-grid">
+            <label class="check-card">
+              <input type="checkbox" id="t-antigravity" checked />
+              <span><strong>Google Antigravity</strong> <code>.agents/skills/</code></span>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" id="t-claude" checked />
+              <span><strong>Claude Code</strong> <code>.claude/skills/</code></span>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" id="t-codex" checked />
+              <span><strong>OpenAI Codex</strong> <code>.codex/skills/</code></span>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" id="t-cursor" checked />
+              <span><strong>Cursor Rule</strong> <code>.cursor/rules/</code></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-use-when" class="field-label">Use When (Positive Scope)</label>
+            <textarea id="f-use-when" class="textarea-input" rows="2" placeholder="Reviewing PR diffs, auditing branch changes..."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-not-when" class="field-label">Do Not Use When (Negative Boundary)</label>
+            <textarea id="f-not-when" class="textarea-input" rows="2" placeholder="Formatting-only passes or writing greenfield features..."></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="f-constraints" class="field-label">Tools &amp; Operational Constraints</label>
+            <span class="field-hint">One per line (optional)</span>
+          </div>
+          <textarea id="f-constraints" class="textarea-input" rows="2" placeholder="Read-only git commands only&#10;Verify all cited file paths against workspace"></textarea>
+        </div>
+
+        <!-- Steps Builder -->
+        <div class="builder-section">
+          <div class="builder-head">
+            <span class="field-label">Protocol Steps</span>
+            <button type="button" id="add-step-btn" class="btn btn-secondary btn-xs">+ Add Step</button>
+          </div>
+          <div id="steps-list" class="builder-list"></div>
+        </div>
+
+        <!-- Verification Builder -->
+        <div class="builder-section">
+          <div class="builder-head">
+            <span class="field-label">Verification Checklist</span>
+            <button type="button" id="add-check-btn" class="btn btn-secondary btn-xs">+ Add Check</button>
+          </div>
+          <div id="checks-list" class="builder-list"></div>
+        </div>
+
+        <!-- Anti-Patterns Builder -->
+        <div class="builder-section">
+          <div class="builder-head">
+            <span class="field-label">Anti-Patterns (Guardrails)</span>
+            <button type="button" id="add-antipattern-btn" class="btn btn-secondary btn-xs">+ Add Anti-Pattern</button>
+          </div>
+          <div id="antipatterns-list" class="builder-list"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="f-output" class="field-label">Output Format Template</label>
+            <span class="field-hint">Markdown structure or fenced schema</span>
+          </div>
+          <textarea id="f-output" class="textarea-input mono-input" rows="5"></textarea>
+        </div>
+      </div>
+
+      <!-- Raw SKILL.md Mode -->
+      <div id="raw-editor-wrap" class="pane-body raw-wrap" hidden>
+        <div class="raw-toolbar">
+          <span id="raw-stats" class="field-hint">0 lines · 0 words · ~0 tokens</span>
+          <div class="btn-row">
+            <button type="button" id="btn-format-from-visual" class="btn btn-ghost btn-xs">Rebuild from Visual</button>
+            <button type="button" id="btn-copy-raw" class="btn btn-secondary btn-xs">Copy Raw SKILL.md</button>
+          </div>
+        </div>
+        <label for="raw-editor" class="sr-only">Raw SKILL.md editor</label>
+        <textarea id="raw-editor" class="raw-textarea" spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: LINTER + CONVERTER + TRIGGER SIMULATOR -->
+    <div class="pane-stack">
+      <!-- 1. REAL-TIME LINTER & HEALTH SCORE -->
+      <section class="card" aria-label="Skill Linter and Health Score">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Real-Time Diagnostics</span>
+            <h2 class="card-title">Skill Health Linter</h2>
+          </div>
+          <div class="score-readout">
+            <span id="linter-score" class="score-big">100</span>
+            <span class="score-max">/100</span>
+          </div>
+        </div>
+
+        <div class="meter-group">
+          <div class="meter-track" role="progressbar" id="score-bar-track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div id="score-bar-fill" class="meter-fill" style="width: 100%"></div>
+          </div>
+          <div class="meter-legend">
+            <span id="linter-summary">10 pass · 0 warn · 0 fail</span>
+            <span id="token-budget-text">Token budget: ~0 / 2000</span>
+          </div>
+        </div>
+
+        <ul id="linter-list" class="linter-list"></ul>
+      </section>
+
+      <!-- 2. CROSS-AGENT CONVERTER & EXPORTER -->
+      <section class="card" aria-label="Cross-Agent Converter and Exporter">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Cross-Agent Compiler</span>
+            <h2 class="card-title">Target Format Converter</h2>
+          </div>
+          <button type="button" id="btn-copy-active-export" class="btn btn-primary btn-xs">Copy Active Output</button>
+        </div>
+
+        <div class="export-tabs" role="tablist" aria-label="Export target format">
+          <button type="button" class="export-tab is-active" data-export="antigravity" role="tab" aria-selected="true">Antigravity</button>
+          <button type="button" class="export-tab" data-export="claude" role="tab" aria-selected="false">Claude Code</button>
+          <button type="button" class="export-tab" data-export="codex" role="tab" aria-selected="false">OpenAI Codex</button>
+          <button type="button" class="export-tab" data-export="cursor" role="tab" aria-selected="false">Cursor (.mdc)</button>
+        </div>
+
+        <div class="export-block">
+          <div class="export-block-head">
+            <code id="export-primary-path" class="export-path">.agents/skills/code-review-runbook/SKILL.md</code>
+            <div class="btn-row">
+              <button type="button" id="btn-copy-primary" class="btn btn-ghost btn-xs">Copy</button>
+              <button type="button" id="btn-download-primary" class="btn btn-secondary btn-xs">Download</button>
+            </div>
+          </div>
+          <pre class="code-preview"><code id="export-primary-code"></code></pre>
+        </div>
+
+        <div id="export-companion-wrap" class="export-block">
+          <div class="export-block-head">
+            <code id="export-companion-path" class="export-path">skills.json snippet</code>
+            <button type="button" id="btn-copy-companion" class="btn btn-ghost btn-xs">Copy Snippet</button>
+          </div>
+          <pre class="code-preview code-preview-sm"><code id="export-companion-code"></code></pre>
+        </div>
+      </section>
+
+      <!-- 3. TRIGGER SIMULATOR -->
+      <section class="card" aria-label="Trigger Router Simulator">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Router Heuristic</span>
+            <h2 class="card-title">Trigger Simulator</h2>
+          </div>
+          <span id="sim-verdict-badge" class="verdict-badge verdict-idle">Type a prompt</span>
+        </div>
+
+        <div class="field">
+          <label for="sim-prompt" class="sr-only">Sample user prompt</label>
+          <input
+            type="text"
+            id="sim-prompt"
+            class="text-input"
+            placeholder="Test a user prompt, e.g. 'Review my PR diff for concurrency bugs before merge'..."
+            autocomplete="off"
+          />
+          <div id="sim-samples" class="sample-chips"></div>
+        </div>
+
+        <div id="sim-result" class="sim-result">
+          <div class="sim-score-row">
+            <span class="eyebrow">Estimated Match Confidence</span>
+            <strong id="sim-score-pct" class="mono-val">0%</strong>
+          </div>
+          <div class="meter-track">
+            <div id="sim-bar-fill" class="meter-fill" style="width: 0%"></div>
+          </div>
+          <div id="sim-matched-wrap" class="sim-section">
+            <span class="sim-label">Matched Keywords:</span>
+            <div id="sim-matched-chips" class="chip-row"></div>
+          </div>
+          <div id="sim-feedback" class="sim-feedback"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

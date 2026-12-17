@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="SkillForge Studio — Visual IDE, Linter &amp; Cross-Agent Converter for AI Agent Skills">
+  <defs>
+    <pattern id="bpGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+    <pattern id="bpMajor" width="160" height="160" patternUnits="userSpaceOnUse">
+      <path d="M 160 0 L 0 0 0 160" fill="none" stroke="#283548" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <!-- Deep Slate Blueprint Base -->
+  <rect width="1200" height="400" fill="#0B1220"/>
+  <rect width="1200" height="400" fill="url(#bpGrid)"/>
+  <rect width="1200" height="400" fill="url(#bpMajor)"/>
+
+  <!-- Drafting Border & Corner Registration Marks -->
+  <rect x="20" y="20" width="1160" height="360" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 20 52 L 36 52 M 52 20 L 52 36" stroke="#22D3EE" stroke-width="1.5"/>
+  <path d="M 1180 52 L 1164 52 M 1148 20 L 1148 36" stroke="#22D3EE" stroke-width="1.5"/>
+  <path d="M 20 348 L 36 348 M 52 380 L 52 364" stroke="#E07A38" stroke-width="1.5"/>
+  <path d="M 1180 348 L 1164 348 M 1148 380 L 1148 364" stroke="#E07A38" stroke-width="1.5"/>
+
+  <!-- Top Engineering Header Strip -->
+  <line x1="20" y1="68" x2="1180" y2="68" stroke="#263449" stroke-width="1"/>
+  <text x="48" y="49" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.8">BLUEPRINT // SKILLFORGE-STUDIO · REV 1.0</text>
+  <text x="1152" y="49" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2">100% CLIENT-SIDE · ZERO BUILD · 10-POINT LINTER · 4 AGENT TARGETS</text>
+
+  <!-- Left Title Block -->
+  <rect x="48" y="98" width="212" height="26" rx="2" fill="#182234" stroke="#E07A38" stroke-width="1"/>
+  <text x="60" y="115" fill="#F59E6C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">SKILL IDE &amp; CONVERTER</text>
+
+  <text x="48" y="182" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.4">SkillForge Studio</text>
+  <text x="48" y="220" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5">Author, lint, simulate &amp; compile AI agent skills once — deploy everywhere.</text>
+  <text x="48" y="248" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">Visual ↔ Raw SKILL.md Sync · 0–100 Health Score · Trigger Router Simulator</text>
+
+  <!-- Target Format Specs -->
+  <g transform="translate(48, 278)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
+    <rect x="0" y="0" width="150" height="32" rx="2" fill="#101B2D" stroke="#22D3EE" stroke-width="1"/>
+    <text x="12" y="20" fill="#22D3EE">.agents/skills/</text>
+
+    <rect x="162" y="0" width="146" height="32" rx="2" fill="#101B2D" stroke="#E07A38" stroke-width="1"/>
+    <text x="174" y="20" fill="#F59E6C">.claude/skills/</text>
+
+    <rect x="320" y="0" width="142" height="32" rx="2" fill="#101B2D" stroke="#60A5FA" stroke-width="1"/>
+    <text x="332" y="20" fill="#93C5FD">.codex/skills/</text>
+
+    <rect x="474" y="0" width="146" height="32" rx="2" fill="#101B2D" stroke="#94A3B8" stroke-width="1"/>
+    <text x="486" y="20" fill="#CBD5E1">.cursor/rules/</text>
+  </g>
+
+  <!-- Right Side Technical Schematic / Health Gauge -->
+  <g transform="translate(760, 92)">
+    <rect x="0" y="0" width="392" height="252" rx="3" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+    <line x1="0" y1="34" x2="392" y2="34" stroke="#263449" stroke-width="1"/>
+    <text x="14" y="21" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">LIVE LINTER DIAGNOSTICS</text>
+    <text x="378" y="21" text-anchor="end" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">SCORE: 96 / 100</text>
+
+    <!-- Health Meter Bar -->
+    <rect x="16" y="48" width="360" height="8" rx="2" fill="#1E293B"/>
+    <rect x="16" y="48" width="344" height="8" rx="2" fill="#22D3EE"/>
+
+    <!-- Diagnostic Rows -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
+      <text x="16" y="82" fill="#34D399">[PASS]</text>
+      <text x="72" y="82" fill="#E2E8F0">YAML frontmatter &amp; kebab-case slug</text>
+
+      <text x="16" y="106" fill="#34D399">[PASS]</text>
+      <text x="72" y="106" fill="#E2E8F0">Third-person trigger precision</text>
+
+      <text x="16" y="130" fill="#34D399">[PASS]</text>
+      <text x="72" y="130" fill="#E2E8F0">Token budget: ~640 tok (&lt; 2000)</text>
+
+      <text x="16" y="154" fill="#34D399">[PASS]</text>
+      <text x="72" y="154" fill="#E2E8F0">Explicit "Do not use when..." guard</text>
+
+      <text x="16" y="178" fill="#34D399">[PASS]</text>
+      <text x="72" y="178" fill="#E2E8F0">Verification checklist &amp; output spec</text>
+
+      <text x="16" y="202" fill="#F59E6C">[SIM ]</text>
+      <text x="72" y="202" fill="#CBD5E1">Router match: 91% · LIKELY TRIGGER</text>
+    </g>
+
+    <!-- Bottom Exporter Strip -->
+    <line x1="0" y1="218" x2="392" y2="218" stroke="#263449" stroke-width="1"/>
+    <text x="16" y="239" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">EXPORT: SKILL.md · skills.json · AGENTS.md · .mdc · .sh/.ps1</text>
+  </g>
+
+  <!-- Bottom Drafting Dimension Line -->
+  <line x1="48" y1="350" x2="728" y2="350" stroke="#263449" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="48" y="342" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">OPEN index.html DIRECTLY OR DEPLOY TO GITHUB PAGES — ZERO DEPENDENCIES</text>
+</svg>
